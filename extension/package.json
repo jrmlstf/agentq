@@ -1,0 +1,68 @@
+{
+  "name": "agentq",
+  "displayName": "agentq",
+  "description": "Status bar gauge for agentq: free memory, the reserve, and the heavy commands of coding agents running or waiting.",
+  "version": "0.1.0",
+  "publisher": "jrmlstf",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "claude-code",
+    "memory",
+    "agents",
+    "status bar"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "l10n": "./l10n",
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentq.refresh",
+        "title": "%command.refresh%"
+      }
+    ],
+    "configuration": {
+      "title": "agentq",
+      "properties": {
+        "agentq.path": {
+          "type": "string",
+          "default": "",
+          "description": "%setting.path%"
+        },
+        "agentq.stateFolder": {
+          "type": "string",
+          "default": "~/.cache/agentq",
+          "description": "%setting.stateFolder%"
+        },
+        "agentq.worktreeFolders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            ".claude/worktrees",
+            ".worktrees"
+          ],
+          "description": "%setting.worktreeFolders%"
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jrmlstf/agentq.git",
+    "directory": "extension"
+  },
+  "homepage": "https://github.com/jrmlstf/agentq#readme",
+  "bugs": {
+    "url": "https://github.com/jrmlstf/agentq/issues"
+  }
+}

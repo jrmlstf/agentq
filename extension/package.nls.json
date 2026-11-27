@@ -1,0 +1,6 @@
+{
+  "command.refresh": "agentq: Refresh the memory gauge",
+  "setting.path": "The agentq script. Empty: the one `agentq install` recorded. The gauge is hidden when none is found.",
+  "setting.stateFolder": "agentq's state folder (AGENTQ_HOME); its queue/ subfolder is watched for instant updates.",
+  "setting.worktreeFolders": "Folders that hold worktrees inside a repository: a process running in <repo>/<folder>/<name>/ is shown under <name>."
+}

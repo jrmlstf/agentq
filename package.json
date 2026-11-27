@@ -1,0 +1,41 @@
+{
+  "name": "agentq",
+  "version": "0.1.0",
+  "description": "A memory-gated queue for the heavy commands of coding agents: parallel Claude Code sessions take turns instead of running the machine out of RAM.",
+  "keywords": [
+    "claude-code",
+    "hook",
+    "coding-agents",
+    "memory",
+    "queue",
+    "nx",
+    "oom"
+  ],
+  "license": "MIT",
+  "author": "jrmlstf",
+  "bin": {
+    "agentq": "bin/agentq.js"
+  },
+  "files": [
+    "bin/",
+    "lib/"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "os": [
+    "linux",
+    "darwin"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js extension/test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jrmlstf/agentq.git"
+  },
+  "homepage": "https://github.com/jrmlstf/agentq#readme",
+  "bugs": {
+    "url": "https://github.com/jrmlstf/agentq/issues"
+  }
+}

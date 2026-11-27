@@ -1,0 +1,6 @@
+{
+  "command.refresh": "agentq : rafraîchir la jauge mémoire",
+  "setting.path": "Le script agentq. Vide : celui qu'a enregistré `agentq install`. La jauge est masquée si aucun n'est trouvé.",
+  "setting.stateFolder": "Dossier d'état d'agentq (AGENTQ_HOME) ; son sous-dossier queue/ est surveillé pour une mise à jour immédiate.",
+  "setting.worktreeFolders": "Dossiers qui contiennent les worktrees dans un dépôt : un processus qui tourne dans <dépôt>/<dossier>/<nom>/ s'affiche sous <nom>."
+}

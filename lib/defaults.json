@@ -1,0 +1,20 @@
+{
+  "marginPercent": 10,
+  "fallbackReservePercent": 10,
+  "defaultPeakGiB": 4,
+  "idleTimeoutMin": 2,
+  "maxWaitMin": 60,
+  "reportEverySec": 30,
+  "peaksKept": 5,
+  "journalMaxBytes": 2097152,
+  "patterns": {
+    "task": [
+      "(?:(?:npx|bunx|pnpm(?:\\s+exec)?|yarn|npm\\s+exec(?:\\s+--)?)\\s+)?(?:\\S*/)?nx\\s+(?:affected|run-many|build|test|lint|e2e|typecheck|run\\s+[^\\s:]+:(?!serve)\\S+)(?=\\s|$)(?![^;&|\\n]*\\s(?:-t|--targets?)(?:=|\\s+)serve)",
+      "npm\\s+(?:run\\s+(?:ci|build|test|lint|e2e)(?::\\S+)?|test|t)(?=\\s|$)",
+      "(?:pnpm|yarn|bun)\\s+(?:run\\s+)?(?:ci|build|test|lint|e2e)(?::\\S+)?(?=\\s|$)"
+    ],
+    "server": [
+      "(?:(?:npx|bunx|pnpm(?:\\s+exec)?|yarn|npm\\s+exec(?:\\s+--)?)\\s+)?(?:\\S*/)?nx\\s+(?:serve|run\\s+[^\\s:]+:serve[\\w-]*|run-many\\b[^;&|\\n]*\\s(?:-t|--targets?)(?:=|\\s+)serve[\\w-]*)(?=\\s|$|:)"
+    ]
+  }
+}
