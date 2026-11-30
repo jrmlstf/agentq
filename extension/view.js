@@ -9,7 +9,7 @@ const GiB = 1024 ** 3;
 const MESSAGES = {
     en: {
         decimal: '.',
-        free: (percent) => `RAM ${percent}% free`,
+        used: (percent) => `RAM ${percent}%`,
         memory: (available, total, reserve, source, margin) =>
             `**Memory**: ${available} available of ${total}; reserve ${reserve} (${source} + margin ${margin}%)`,
         noEarlyoom: (percent) => `no earlyoom, ${percent}%`,
@@ -32,7 +32,7 @@ const MESSAGES = {
     },
     fr: {
         decimal: ',',
-        free: (percent) => `RAM ${percent} % libre`,
+        used: (percent) => `RAM ${percent} %`,
         memory: (available, total, reserve, source, margin) =>
             `**Mémoire** : ${available} disponibles sur ${total} ; réserve ${reserve} (${source} + marge ${margin} %)`,
         noEarlyoom: (percent) => `sans earlyoom, ${percent} %`,
@@ -106,7 +106,7 @@ function summarize(report, names = { byId: new Map(), byPid: new Map() }, now = 
     const level = memory.available < reserve.bytes ? 'error' : waiting.length || memory.available < reserve.bytes + newJobGiB ? 'warning' : 'ok';
     // Running and waiting jobs are counted apart, as icons: ▶ running, ⌚ waiting; the tooltip names them in words.
     const queueText = [running.length && `$(play) ${running.length}`, waiting.length && `$(watch) ${waiting.length}`].filter(Boolean).join(' ');
-    const text = `$(pulse) ${t.free(Math.round((memory.available / memory.total) * 100))}`;
+    const text = `$(pulse) ${t.used(Math.round(((memory.total - memory.available) / memory.total) * 100))}`;
 
     const source = reserve.earlyoomPercent === null ? t.noEarlyoom(reserve.fallbackPercent) : t.earlyoom(reserve.earlyoomPercent);
     const lines = [

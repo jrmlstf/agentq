@@ -3,7 +3,7 @@
 A status bar gauge for [agentq](https://github.com/jrmlstf/agentq), the memory-gated queue for the heavy commands
 of coding agents.
 
-- **Text**: `RAM n% free`, green with room for a new job, amber when a never-measured job or a waiting one would not
+- **Text**: `RAM n%`, the used share of the RAM like any system monitor, green with room for a new job, amber when a never-measured job or a waiting one would not
   start, red under the reserve; then `▶ n` running and `⌚ n` waiting, shown only when agentq has jobs. A click
   refreshes them.
 - **Tooltip**: the memory and the reserve; the running and waiting jobs with their Claude Code session names and why

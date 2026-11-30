@@ -1,6 +1,6 @@
 {
   "name": "agentq",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A memory-gated queue for the heavy commands of coding agents: parallel Claude Code sessions take turns instead of running the machine out of RAM.",
   "keywords": [
     "claude-code",

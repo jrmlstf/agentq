@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- VS Code gauge: shows the used share of the RAM (`RAM 58%`), like every system monitor, instead of the free share
+  with a `free` suffix. Colours and tooltip unchanged.
+
 ## 0.1.0
 
 First public release.

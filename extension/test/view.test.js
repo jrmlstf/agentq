@@ -30,13 +30,13 @@ test('under the reserve the gauge is red and names the queue, the waiting cause 
     };
     const en = summarize(report, names, 3 * 60_000);
     assert.equal(en.level, 'error');
-    assert.equal(en.text, '$(pulse) RAM 17% free', 'the free share of the RAM, coloured by level');
+    assert.equal(en.text, '$(pulse) RAM 83%', 'the used share of the RAM, like every system monitor, coloured by level');
     assert.equal(en.queueText, '$(watch) 1');
     assert.match(en.tooltip, /#1 42-feat-login · `npx nx serve api` · ≈ 2\.0 GiB missing · for 3 min/);
     assert.match(en.tooltip, /- ≈ 4\.5 GiB · 42-feat-login · `node nx serve web`/);
     assert.match(en.tooltip, /- ≈ 0\.5 GiB · session Tooling · /);
     const french = summarize(report, names, 3 * 60_000, fr);
-    assert.equal(french.text, '$(pulse) RAM 17 % libre');
+    assert.equal(french.text, '$(pulse) RAM 83 %');
     assert.match(french.tooltip, /#1 42-feat-login · `npx nx serve api` · manque ≈ 2,0 GiB · depuis 3 min/);
 });
 
@@ -47,7 +47,7 @@ test('with room for a new job and an empty queue the gauge is green and alone', 
     assert.equal(queueText, '', 'an empty queue hides its item');
     assert.match(tooltip, /\*\*agentq queue\*\*: empty/);
     assert.doesNotMatch(tooltip, /Running|Waiting/, 'empty sections are left out');
-    assert.equal(text, '$(pulse) RAM 51% free');
+    assert.equal(text, '$(pulse) RAM 49%');
     assert.match(summarize(report, names, 0, fr).tooltip, /\*\*File agentq\*\* : vide/);
     assert.equal(summarize(report, names, 0, { language: 'de' }).text, text, 'an unknown language falls back to English');
 });
@@ -71,7 +71,7 @@ test('memory moving by tenths of a GiB leaves the tooltip unchanged, so an open 
     const a = summarize(report(17.0 * GiB, 4.4 * GiB), names, 0);
     const b = summarize(report(17.1 * GiB, 4.3 * GiB), names, 0);
     assert.equal(a.tooltip, b.tooltip);
-    assert.deepEqual([a.text, b.text], ['$(pulse) RAM 72% free', '$(pulse) RAM 73% free'], 'the status bar text keeps the percent');
+    assert.deepEqual([a.text, b.text], ['$(pulse) RAM 28%', '$(pulse) RAM 27%'], 'the status bar text keeps the percent');
 });
 
 test('processes of near sizes swapping rank leave the tooltip unchanged', () => {

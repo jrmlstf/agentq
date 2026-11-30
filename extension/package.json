@@ -2,7 +2,7 @@
   "name": "agentq",
   "displayName": "agentq",
   "description": "Status bar gauge for agentq: free memory, the reserve, and the heavy commands of coding agents running or waiting.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "jrmlstf",
   "license": "MIT",
   "engines": {

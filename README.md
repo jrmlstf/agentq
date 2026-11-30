@@ -103,7 +103,7 @@ the top of [`lib/agentq.js`](lib/agentq.js) and pinned by a test.
 
 ## VS Code extension
 
-[`extension/`](extension/) adds a status bar gauge: the free share of the RAM, green, amber when a new job would
+[`extension/`](extension/) adds a status bar gauge: the used share of the RAM, green, amber when a new job would
 wait, red under the reserve; the running and waiting jobs; and a tooltip with why each job waits and the five largest
 processes with their owner (a Claude Code session by its name, VS Code, Playwright, else the worktree). English and
 French.
